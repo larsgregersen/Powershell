@@ -5,3 +5,5 @@ Microsoft.VisualStudio.Enterprise
 Microsoft.WindowsPCHealthCheck       
 Microsoft.WindowsTerminal            
 Zoom.Zoom.EXE      
+Microsoft.VCRedist.2015+.x64
+Microsoft.VCRedist.2015+.x86

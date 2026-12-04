@@ -106,10 +106,12 @@ else {
     Write-Verbose "Number of packages: $($list.Count)"
     if ($list.Count -gt $numresults) {
         write-output "Number of packages: $($list.Count)"
+        write-output ""
     }
     else {
         if ($list.Count -gt 100) {
             $list
+            write-output ""
         }
         else {
             $list | ft -AutoSize -Wrap
