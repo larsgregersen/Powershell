@@ -18,13 +18,17 @@ https://www.powershellgallery.com/packages/Microsoft.WinGet.Client
 https://powershellisfun.com/2024/11/28/using-the-powershell-winget-module/
 
 https://github.com/mgajda83/PSWinGet/blob/main/Find-WinGetPackage.ps1
+
+See also: 
+   https://github.com/shanselman/winget-tui
 #>
 
 # Support for -Debug and -Verbose
 [CmdletBinding()]
 param(
     [string]$argname,
-    [switch]$releasenotes = $false
+    [switch]$releasenotes = $false,
+    $numresults = 100
 )
 #$argname = 'dngrep'
 
@@ -99,9 +103,23 @@ if ($list -isnot [array]) {
 else {
     # Multiple packages found
     Write-Verbose "Multiple packages found"
-    $list | ft -wrap -AutoSize
+    Write-Verbose "Number of packages: $($list.Count)"
+    if ($list.Count -gt $numresults) {
+        write-output "Number of packages: $($list.Count)"
+    }
+    else {
+        if ($list.Count -gt 100) {
+            $list
+        }
+        else {
+            $list | ft -AutoSize -Wrap
+        }
+    }
+
     $installedpackage = Get-WinGetPackage $argname
     if ($null -ne $installedpackage) {
-        write-output "Installed package: $($installedpackage.id) ($($installedpackage.InstalledVersion))"
+        write-output ""
+        write-output "Installed packages:"
+        $installedpackage | ft -AutoSize -Wrap
     }
 }
