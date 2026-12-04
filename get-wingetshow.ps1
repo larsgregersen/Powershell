@@ -118,8 +118,12 @@ else {
 
     $installedpackage = Get-WinGetPackage $argname
     if ($null -ne $installedpackage) {
-        write-output ""
-        write-output "Installed packages:"
-        $installedpackage | ft -AutoSize -Wrap
+        if ($installedpackage -is [array] -and $installedpackage.Count -ge 2) {
+            write-output "Installed packages:"
+        }
+        else {
+            write-output "Installed package:"
+        }
+        $installedpackage | ft -Wrap -AutoSize
     }
 }
