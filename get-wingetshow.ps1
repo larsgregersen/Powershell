@@ -110,12 +110,30 @@ else {
     }
     else {
         if ($list.Count -gt 100) {
-            $list
-            write-output ""
+            #$list
+
+            $fmt = "{0,-25} {1,-40} {2,-16} {3}"
+            [Console]::WriteLine(($fmt -f 'Name', 'Id', 'Version', 'Source'))
+            [Console]::WriteLine(($fmt -f ('-' * 25), ('-' * 40), ('-' * 16), ('-' * 8)))
+
+            foreach ($pkg in $list) {
+                $name = [string]$pkg.Name
+                if ($name.Length -gt 25) { $name = $name.Substring(0, 22) + '...' }
+
+                $id = [string]$pkg.Id
+                if ($id.Length -gt 40) { $id = $id.Substring(0, 37) + '...' }
+
+                $ver = [string]$pkg.Version
+                if ($ver.Length -gt 16) { $ver = $ver.Substring(0, 13) + '...' }
+
+                [Console]::WriteLine(($fmt -f $name, $id, $ver, [string]$pkg.Source))          
+            } 
         }
         else {
             $list | ft -AutoSize -Wrap
         }
+        
+        write-output ""
     }
 
     $installedpackage = Get-WinGetPackage $argname
