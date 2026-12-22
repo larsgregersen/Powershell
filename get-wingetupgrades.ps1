@@ -42,7 +42,8 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
 $blacklistfile = "blacklist.txt"
 if (Test-Path $blacklistfile) {
     $bl = (Get-Content $blacklistfile).Trim()
-} else {
+}
+else {
     $bl = ""
 }
 
@@ -94,6 +95,7 @@ foreach ($line in $lines) {
         continue
     }
     if ($line.Length -lt 100) {
+        write-debug "Long line: $line"
         continue
     }
     if ($line -match "package\(s\) have version numbers that cannot be determined") {
@@ -117,7 +119,7 @@ foreach ($line in $lines) {
         Write-Error "Could not parse line: $line"
     }
     
-    if ($v1.Length -gt 3) {
+    if ($v1.Length -gt 2) {
         if ($v1.StartsWith("< ")) {
             $v1 = $v1.Substring(2);
         }
@@ -130,17 +132,20 @@ foreach ($line in $lines) {
         $v1 = $v1 -replace "\+.*$", ''
         $v2 = $v2 -replace "\+.*$", ''
         if (-not ($v2 -match "\.")) {
+            $v1 = $v1 + ".0";
+        }
+        if (-not ($v2 -match "\.")) {
             $v2 = $v2 + ".0";
         }
 
-        Write-Debug "v1: $v1"
-        Write-Debug "v2: $v2"
+        Write-Debug "version: $v1, $v2"
 
         try {
-        $v1v = New-Object -TypeName System.Version -ArgumentList $v1
-        $v2v = New-Object -TypeName System.Version -ArgumentList $v2
+            $v1v = New-Object -TypeName System.Version -ArgumentList $v1
+            $v2v = New-Object -TypeName System.Version -ArgumentList $v2
         }
         catch {
+            write-debug "parse error"
             Write-Error "$line Could not parse version numbers: $v1, $v2"
             continue
         }
